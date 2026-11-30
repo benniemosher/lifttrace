@@ -81,7 +81,7 @@ dependencies {
     // OkHttp — used by StreamProxyPlugin to fetch radio streams. We need
     // HTTP/2 support for hosts like cloud.revma.ihrhls.com that strictly
     // require it; Java's HttpURLConnection on Android speaks HTTP/1.1 only.
-    implementation "com.squareup.okhttp3:okhttp:4.12.0"
+    implementation "com.squareup.okhttp3:okhttp:4.12.1"
     // Media3 ExoPlayer — used by RadioPlayerPlugin for native radio
     // playback. Bypasses Chromium WebView's broken HE-AAC decoder which
     // deterministically dies at packet #128 of iHeart-style streams.
