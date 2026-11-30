@@ -90,7 +90,7 @@ dependencies {
     // deterministically dies at packet #128 of iHeart-style streams.
     implementation "androidx.media3:media3-exoplayer:1.4.1"
     implementation "androidx.media3:media3-exoplayer-hls:1.4.1"
-    implementation "androidx.media3:media3-datasource-okhttp:1.4.1"
+    implementation "androidx.media3:media3-datasource-okhttp:1.11.1"
     // ICY metadata extractor — exposes IcyInfo / IcyHeaders to
     // Player.Listener.onMetadata so we can surface "Artist - Song"
     // updates from Shoutcast/Icecast streams to JS.
