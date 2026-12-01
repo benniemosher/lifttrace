@@ -1,5 +1,5 @@
 # ── Stage 1: Build Svelte frontend ──────────────────────────────────────────
-FROM --platform=$BUILDPLATFORM node:24-alpine AS build
+FROM --platform=$BUILDPLATFORM node:24.23.0-alpine@sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a19683ebca4328bbddb68061a4c AS build
 WORKDIR /app
 COPY package*.json ./
 RUN npm install
@@ -10,7 +10,7 @@ RUN npm run build
 # node:24 follows the newest Node 24 LTS release, so every image build picks up
 # its security fixes without a Dockerfile change (24.22.1 or later carries the
 # CVE-2026-111497 fix, nutritrace#302).
-FROM node:24-alpine
+FROM node:24.23.0-alpine@sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a19683ebca4328bbddb68061a4c
 RUN apk add --no-cache python3 make g++
 WORKDIR /app
 COPY server/package*.json ./
