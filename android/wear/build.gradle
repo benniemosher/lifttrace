@@ -101,7 +101,7 @@ dependencies {
     // The rest on the watch face and in the launcher while it counts, without
     // the app open. The system draws the ticking clock, so nothing here wakes
     // up to update it.
-    implementation "androidx.wear:wear-ongoing:1.0.0"
+    implementation "androidx.wear:wear-ongoing:1.1.1"
     // A complication: sets done, on the watch face itself.
     implementation "androidx.wear.watchface:watchface-complications-data-source-ktx:1.2.1"
     implementation "com.google.guava:guava:33.3.1-android"
