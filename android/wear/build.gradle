@@ -109,7 +109,7 @@ dependencies {
     implementation "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1"
     // HttpURLConnection can't send PUT with a body reliably on every watch;
     // OkHttp can, and sending the day back is how a set is logged.
-    implementation "com.squareup.okhttp3:okhttp:4.12.0"
+    implementation "com.squareup.okhttp3:okhttp:4.12.1"
     // Applies the bundled startup profile on first run.
     implementation "androidx.profileinstaller:profileinstaller:1.4.1"
     debugImplementation "androidx.compose.ui:ui-tooling"
