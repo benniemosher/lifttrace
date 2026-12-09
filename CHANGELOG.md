@@ -7,21 +7,40 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
-### Added
-
-- **Optional Prometheus metrics for HTTP requests** ([#136](https://github.com/TraceApps/lifttrace/issues/136), by @benniemosher). Set `METRICS_ENABLED=true` to serve `/metrics` on its own port (`METRICS_PORT`, default 9464): request count, duration and status per route, named after the OpenTelemetry HTTP conventions so standard Grafana dashboards and alerts work unchanged. Off by default, and never on the app's port.
-- **Defaults for everyone** (from [nutritrace#326](https://github.com/TraceApps/nutritrace/issues/326), thanks @stupleb). An admin can pick the language, date format and time format that anyone who hasn't chosen their own starts with, in Settings > Users > Defaults for Everyone, or set them with `DEFAULT_*` environment variables, which lock them there. Without one, each device's own language and region decide: a British browser starts with day-first dates and the 24-hour clock. A person's own choice always wins, and nothing is written into their settings, so a later change reaches everyone who still hasn't chosen. An account that never picked a date or time format now follows its device's region instead of the US format. The weight unit isn't one: a logged set is a number in the account's unit, so it stays what each account has. Reset to Defaults sets the date and time format to today's defaults.
-
 ### Fixed
 
-- **Agents find records by exercise name without the accents** (from [cooktrace#109](https://github.com/TraceApps/cooktrace/issues/109), thanks @herver1971). MCP `get_records` ignored case but not accents, so an exercise name typed without them found nothing; it now ignores both, like every other search.
-- **Smart Log, the exercise picker and Trace ignore accents in names** (from [nutritrace#346](https://github.com/TraceApps/nutritrace/issues/346), thanks @herver1971). Smart Log matched "press frances" to your "Press Francés" only as a partial match, so it could pick another exercise; the info sheet could open a different exercise than the one named; the exercise picker offered to create "press frances" next to it; and Trace could start a different template or program than the one you named. They all ignore accents now, like the other search boxes. English names match as before.
-- **Back leaves the Android app instead of walking through every tab** (from [cooktrace#99](https://github.com/TraceApps/cooktrace/issues/99), thanks @sreich). Each tab you opened was added to the back history, so back went through all of them, and then did nothing. Now back goes one step inside a tab, from any other tab to the Diary, and from the Diary the app goes to the background, as other Android apps do; a workout in progress is kept. Pages left open in a tab you switched away from no longer come back. The installed web app works the same way; a browser tab keeps the browser's usual history.
-- **The Android app's reminders follow your training.** Streak at Risk came every evening even after a missed day had ended the streak, the Workout Reminder came on days already trained, and Rest Day every morning. The phone now sets each one only on the days it applies to, as your server does: Streak at Risk when yesterday was trained and today isn't yet (and isn't excused), the Workout Reminder on days not trained or excused, and Rest Day the day after a training day. Connected to a server, it asks the server, so training on the web or the watch counts. A reminder already in the notification shade stays there when the app reschedules. Open the app at least once every 60 days to keep the Workout Reminder coming.
+- **Hevy exports from the website, and in any language, import** ([#174](https://github.com/TraceApps/lifttrace/issues/174), thanks @fatman00). Only the date the Hevy app writes in English was read, so a file exported from Hevy's website ("Oct 28, 2026, 6:04 PM") or from the app in another language ("13 Okt. 2026") said No workouts found in file. Every date Hevy writes now reads, weights and distances exported in pounds and miles come in converted instead of as 0, and a workout note with a line break no longer splits the file. Strong and FitNotes files with a line break inside a quoted note import correctly too. A file whose dates can't be read says so.
+- **Single sign-on works with providers that sign with ES256 or EdDSA** (from [notetrace#47](https://github.com/TraceApps/notetrace/issues/47), thanks @bonsairobo). Signing in through a provider such as Kanidm, which signs its ID tokens with ES256, failed on the way back to LiftTrace, because LiftTrace only accepted RS256. It still uses RS256 when the provider offers it; a provider that doesn't list RS256 now gets its own algorithm, the first it lists (one signed with a key pair before one signed with the client secret). Providers already set up and backups need no change. `OIDC_ID_TOKEN_SIGNED_RESPONSE_ALG` (or `OIDC_PROVIDER_N_ID_TOKEN_SIGNED_RESPONSE_ALG`) picks one for a provider that lists several; a name the server doesn't know is ignored with a warning in the log. [Single sign-on](https://traceapps.github.io/docs/auth/oidc/#signing-algorithm)
 
 ### Security
 
-- **Another member's private exercise can't be opened by its number** (an access audit after [cooktrace#110](https://github.com/TraceApps/cooktrace/issues/110)). It now follows the same rule as logging a set: the library, your own, one from your coach or your own history, and, for a coach, ones their clients made or logged. The list of pictures and videos kept for offline use leaves other members' exercises out too.
+- **Build tools** updated within their ranges: cross-spawn 7.1.2, fast-uri 3.1.9, terser 5.51.4, serialize-javascript 7.1.5, rimraf 6.1.4 (with glob 14.0.9) and tar 7.5.24. They close the advisories `npm audit` reported for the root `package-lock.json`, among them [GHSA-ghv9-86vm-4v8m](https://github.com/advisories/GHSA-ghv9-86vm-4v8m) and [GHSA-m5mm-p8h7-m29v](https://github.com/advisories/GHSA-m5mm-p8h7-m29v). These only run while building the app, so the Docker image was never exposed. Still open: tar below 8 under the Capacitor CLI, and glob 11 under workbox-build, until those packages move.
+
+---
+
+## [1.5.0-dev03] - 2026-12-03 (pre-release)
+
+Third dev pre-release of the 1.5.0 minor. Reminders on the phone that follow your training, Auto-Fill and the Last row for the starter programs, a watch that asks for its update permission itself, defaults for everyone, and optional Prometheus metrics.
+
+### Added
+
+- **Optional Prometheus metrics for HTTP requests** ([#136](https://github.com/TraceApps/lifttrace/issues/136), by @benniemosher). `METRICS_ENABLED=true` serves `/metrics` on its own port (`METRICS_PORT`, default 9464), named after the OpenTelemetry HTTP conventions so standard Grafana dashboards work unchanged. Off by default, and never on the app's port. [Environment variables](https://traceapps.github.io/docs/lifttrace/env-vars/)
+- **Defaults for everyone** (from [nutritrace#326](https://github.com/TraceApps/nutritrace/issues/326), thanks @stupleb). An admin picks the language, date format and time format that anyone who hasn't chosen their own starts with, in Settings > Users > Defaults for Everyone, or with `DEFAULT_*` environment variables. Without one, each device's own language and region decide. A person's own choice always wins.
+
+### Fixed
+
+- **The Android app's reminders follow your training.** Streak at Risk came every evening even after a missed day had ended the streak, and the Workout Reminder and Rest Day came whatever you'd done. Each now comes only on the days it applies to, as your server's do, and training on the web or the watch counts. Open the app at least once every 60 days to keep the Workout Reminder coming.
+- **Auto-Fill Last Weights and the Last row work for the starter programs** ([#171](https://github.com/TraceApps/lifttrace/issues/171), thanks @rarocknroll). Push / Pull / Legs, Upper / Lower and Full Body 3x now link their exercises to your library by name when loaded, and days already logged from them count as that exercise's history. [Starter templates](https://traceapps.github.io/docs/lifttrace/programs/#starter-templates)
+- **The watch asks for its update permission itself.** Android's own screen sent a Pixel Watch to the top of Settings. LiftTrace now shows Allow Updates and opens its own page, where Install unknown apps then OK is all it takes. [Updates](https://traceapps.github.io/docs/lifttrace/wear/#updates)
+- **Save stays on screen in the workout editor** ([#172](https://github.com/TraceApps/lifttrace/issues/172), thanks @Neliel999) on phones narrower than about 400 px.
+- **Trace shows what it did** (from [cooktrace#115](https://github.com/TraceApps/cooktrace/issues/115), thanks @Neliel999): each reply lists the steps it took, and a tool call a model only wrote out as text is no longer passed off as an answer.
+- **Back leaves the Android app instead of walking through every tab** (from [cooktrace#99](https://github.com/TraceApps/cooktrace/issues/99), thanks @sreich), from the Diary; a workout in progress is kept.
+- **Smart Log, the exercise picker, Trace and MCP `get_records` ignore accents in names** (from [nutritrace#346](https://github.com/TraceApps/nutritrace/issues/346) and [cooktrace#109](https://github.com/TraceApps/cooktrace/issues/109), thanks @herver1971).
+
+### Security
+
+- **Another member's private exercise can't be opened by its number** (an access audit after [cooktrace#110](https://github.com/TraceApps/cooktrace/issues/110)), and the pictures kept for offline use leave other members' exercises out.
+- **cross-spawn** 7.1.2 closes [GHSA-ghv9-86vm-4v8m](https://github.com/advisories/GHSA-ghv9-86vm-4v8m), Windows only and only through the MCP library, so LiftTrace in Docker was never exposed.
 
 ---
 
