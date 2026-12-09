@@ -14,7 +14,13 @@ FROM node:24-alpine
 RUN apk add --no-cache python3 make g++
 WORKDIR /app
 COPY server/package*.json ./
-RUN npm install --omit=dev
+# Fork only (benniemosher/lifttrace): the server never runs npm, and the npm
+# bundled in node:24-alpine carries tar, glob and minimatch with open
+# advisories that image scanners flag, so it goes once the install is done.
+# Reset two-step sign-in with
+# `docker exec -it lifttrace node scripts/reset-2fa.js <username>`.
+RUN npm install --omit=dev \
+    && rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
 COPY server/docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
 RUN chmod +x /usr/local/bin/docker-entrypoint.sh
 COPY server/ .
