@@ -34,7 +34,7 @@
     "@capacitor/filesystem": "^8.1.2",
     "@capacitor/haptics": "^8.0.2",
     "@capacitor/keyboard": "^8.0.3",
-    "@capacitor/local-notifications": "^8.0.2",
+    "@capacitor/local-notifications": "^8.2.0",
     "@capacitor/network": "^8.0.1",
     "@capacitor/preferences": "^8.0.1",
     "@capacitor/share": "^8.0.1",
@@ -44,7 +44,7 @@
     "@zxcvbn-ts/language-common": "^3.0.4",
     "@zxcvbn-ts/language-en": "^3.0.2",
     "heic2any": "^0.0.4",
-    "hls.js": "^1.6.16",
+    "hls.js": "^1.7.5",
     "markdown-it": "^15.0.2",
     "svelte-i18n": "^4.0.1",
     "svelte-spa-router": "^4.0.2"
@@ -52,14 +52,14 @@
   "devDependencies": {
     "@capacitor/cli": "^8.3.1",
     "@sveltejs/vite-plugin-svelte": "^5.0.0",
-    "svelte": "^5.0.0",
+    "svelte": "^5.60.2",
     "typescript": "^5.9.3",
     "vite": "^6.4.3",
     "vite-plugin-pwa": "^1.0.0"
   },
   "overrides": {
-    "esbuild": "^0.25.0",
-    "brace-expansion": "^5.0.9",
+    "esbuild": "^0.28.0",
+    "brace-expansion": "^5.1.4",
     "fast-uri": "^3.1.5"
   }
 }
