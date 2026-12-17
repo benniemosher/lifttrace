@@ -1,6 +1,6 @@
 services:
   lifttrace:
-    image: ghcr.io/traceapps/lifttrace:latest
+    image: ghcr.io/traceapps/lifttrace:latest@sha256:f885968af67275b5c4904ad56b31285734280f6e90f3559a5095e351ee061931
     container_name: lifttrace
     ports:
       - "3002:3002"
